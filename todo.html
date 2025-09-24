@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>To-Do App</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+    </nav>
+  </header>
+
+  <h2>My Tasks</h2>
+  <input id="task" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    const list = document.getElementById("list");
+
+    function render(){
+      list.innerHTML="";
+      tasks.forEach((t,i)=>{
+        const li=document.createElement("li");
+        li.className=t.done?"done":"";
+        li.innerHTML=`${t.text}
+          <span>
+            <button onclick="toggle(${i})">✓</button>
+            <button onclick="remove(${i})">✕</button>
+          </span>`;
+        list.appendChild(li);
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+    function addTask(){
+      const text=document.getElementById("task").value.trim();
+      if(!text) return;
+      tasks.push({text, done:false});
+      document.getElementById("task").value="";
+      render();
+    }
+    function toggle(i){ tasks[i].done=!tasks[i].done; render();}
+    function remove(i){ tasks.splice(i,1); render();}
+    render();
+  </script>
+</body>
+</html>
